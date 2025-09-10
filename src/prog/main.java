@@ -1,14 +1,19 @@
 
 package prog;
 
+import java.util.Scanner;
+
 
 public class main {
     static String[] pakli = new String[22];
+    static Scanner scn = new Scanner(System.in);
     
     
     public static void main(String[] args) {
         osszeallitas();
         kirak();
+        bekeres();
+        melyikVolt();
         
         
     }
@@ -21,6 +26,18 @@ public class main {
             }
         }
         
+    }
+    
+    
+    public static int bekeres(){
+        boolean jo;
+        int oszlop;
+        do{
+            System.out.println("Melyik oszlop (1-3): ");
+            oszlop = scn.nextInt();
+            jo = oszlop >= -1 && oszlop <3;
+        }while (!jo);
+        return oszlop;
     }
     
     private static void osszeallitas(){
@@ -39,4 +56,13 @@ public class main {
         }
     }
     
+
+
+    private static void kever(){
+
+    }
+    
+    private static void melyikVolt(){
+        System.out.println("A gondolt lap: " + pakli[11]);
+    }
 }
