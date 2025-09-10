@@ -7,18 +7,16 @@ public class main {
     
     
     public static void main(String[] args) {
-        kirak();
         osszeallitas();
-        for (int db = 0; db < pakli.length; db++) {
-            System.out.println(pakli[db]);
-        }
+        kirak();
+        
         
     }
     
     public static void kirak(){
         for (int i = 0; i < pakli.length; i++) {
-            System.out.println("%-7s".formatted(pakli[i]));
-            if (i == 3) {
+            System.out.printf("%-7s".formatted(pakli[i]));
+            if (i % 3 == 0) {
                 System.out.println("\n");
             }
         }
@@ -26,18 +24,18 @@ public class main {
     }
     
     private static void osszeallitas(){
+        int db = 1;
         String[] szinek = {"P","T","Z","M"};
         String[] ertekek = {"Ász","Kir","Fel","X","IX","VIII"};
     
-        int index = 1;
         for (int i = 0; i < szinek.length-1; i++) {
             for (int j = 0; j < ertekek.length; j++) {
-                pakli[index++] = szinek[i] + "_" + ertekek[j];
+                pakli[db++] = szinek[i] + " " + ertekek[j];
             }
         }
         
         for (int i = 0; i < 3; i++) {
-            pakli[index++] = szinek[3] + "_" + ertekek[i];
+            pakli[db++] = szinek[3] + " " + ertekek[i];
         }
     }
     
